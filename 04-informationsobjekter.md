@@ -106,7 +106,7 @@ erDiagram
 | INF-01 | Mandat | Stabil identitet for en politisk eller juridisk fastsat ordning med formål og ansvarlig funktion | Mandatejer | SYS-20 Mandatkatalog | MR-1 | Alle |
 | INF-02 | Mandatversion | En bestemt, tidsafgrænset udgave af mandatets definition, vilkår og status | Mandatejer | SYS-20 Mandatkatalog | MR-1 | Alle |
 | INF-03 | Bevilling | Politisk eller økonomisk tildeling af midler til et mandat, med bevillingstype | Bevillingsansvarlig | SYS-20 Mandatkatalog | MR-1 | MR-3 til MR-6 |
-| INF-04 | Mandatregel | Forretningsregel for mandatets anvendelse, betingelser, beregning eller begrænsninger | Mandatejer | SYS-20 Mandatkatalog | MR-1 | MR-2 til MR-5 |
+| INF-04 | Mandatregel | Forretningsregel for mandatets anvendelse, betingelser, beregning eller begrænsninger | Mandatejer | SYS-21 Mandatmotor (regelkomponenten) | MR-1 | MR-2 til MR-5 |
 | INF-05 | Mandatramme | Den økonomiske kapacitet, forretningen må disponere inden for, med tilhørende begrænsninger | Bevillingsansvarlig | SYS-20 Mandatkatalog | MR-1 | Alle |
 | INF-06 | Mandatrammetilknytning | Relationen mellem et mandat og en ramme, så en ramme kan være egen eller fælles | Bevillingsansvarlig | SYS-20 Mandatkatalog | MR-1 | MR-3 til MR-5 |
 | INF-07 | Bevillingsallokering (betinget) | Hvordan en bevilling bidrager til en eller flere rammer. Kun nødvendig, hvis bevillinger skal fordeles på flere rammer | Bevillingsansvarlig | SYS-20 Mandatkatalog | MR-1 | MR-3 til MR-5 |
@@ -172,6 +172,7 @@ En bevillingstype (fx kapitalindskud, tabsramme, låneramme, tilskud) behandles 
 | Tabsordning er ikke mandat | En tabsordning har egen identitet, også når den stilles af et mandat, fordi den kan have egen modpart, dækning og gyldighed | KIL-08 og KIL-10: tabsordninger fra både politiske mandater og EIF |
 | Referenceobjekter ejes, hvor de opstår | Aftaler, produkter og finansposter forvaltes i forretnings- og økonomisystemerne. Domænet bruger dem og kopierer dem ikke som egne | Arkitekturvalg (PRI-02) |
 | Betingede objekter indføres efter behov | Bevillingsallokering og Rammedisposition indføres først, når behovet er bekræftet | Arkitekturvalg (PRI-09, ANT-11) |
+| Regler ligger i regelkomponenten | Mandatregler forvaltes og versioneres i regelkomponenten (SYS-21), men hører til en mandatversion i Mandatkataloget. Reglerne og mandatversionen godkendes og træder i kraft sammen | Arkitekturvalg (PRI-03, PRI-04); review 2026-12-16 |
 | Historik overskrives ikke | Korrektioner laves som nye registreringer, så tidligere beslutninger og rapporter kan genskabes | Arkitekturvalg (PRI-05) |
 
 ## Sporbarhed gennem informationskæden

@@ -51,8 +51,8 @@ flowchart LR
 | INI-05 | Krav til logiske komponenter og løsningsvalg | 1 Fundament | Beskrive krav til SYS-20 til SYS-26 og deres placering i referencearkitekturens planer (KIL-13), herunder om Event Plane skal bruges, vurdere løsninger uden forhåndspræference og identificere kandidater til køb, udvikling, omdannelse og udfasning | Grundlag for GAP-01 til GAP-10 og GAP-14 | Alle | INI-01, INI-02 | Løsningsvalg pr. funktion | H1–H2-27 |
 | INI-06 | Arkitekturstyring | Løbende | Arkitektur- og risikogodkendelse før løsningsvalg; løbende kvalitetssikring af igangværende og nye initiativer | GAP-13 | Alle | – | Investeringer passer til målbilledet | 2027–2029 |
 | INI-07 | Fælles kontrolmodel | 1 Fundament | Indføre risikobaseret kontrolplan, kontrolansvar og dokumentation som fælles arbejdsgang | GAP-08 (del) | MR-5 | INI-02 | Dokumenterbar kontrol, før systemunderstøttelsen er klar | H2-27 |
-| INI-08 | Mandatkatalog | 2 Etablering | Etablere forvaltning af mandater, bevillinger, regler og rammer med versioner, konsekvensanalyse, godkendelse og ikrafttrædelse | GAP-01, GAP-02, GAP-09 | MR-1 | INI-02, INI-05 | Kontrollerede mandatændringer | Q4-27–Q1-28 |
-| INI-09 | Mandatmotor og Tilknytningskatalog | 2 Etablering | Etablere berettigelse og beslutning i Mandatmotoren og registrering af tilknytning, fordeling og opfølgning på uafklarede tilknytninger i Tilknytningskataloget. Tilknytningskataloget kan etableres først og fyldes med de nuværende mappingresultater | GAP-03, GAP-04, GAP-09 | MR-2 | INI-08 | Korrekt henføring, også når aftaler indgås | Q2–Q4-28 |
+| INI-08 | Mandatkatalog | 2 Etablering | Etablere forvaltning af mandater, bevillinger og rammer med versioner, konsekvensanalyse, godkendelse og ikrafttrædelse | GAP-01, GAP-09 | MR-1 | INI-02, INI-05 | Kontrollerede mandatændringer | Q4-27–Q1-28 |
+| INI-09 | Mandatmotor og Tilknytningskatalog | 2 Etablering | Etablere regelkomponenten med versionerede, godkendte mandatregler, berettigelse og beslutning i Mandatmotoren og registrering af tilknytning, fordeling og opfølgning på uafklarede tilknytninger i Tilknytningskataloget. Tilknytningskataloget kan etableres først og fyldes med de nuværende mappingresultater | GAP-02, GAP-03, GAP-04, GAP-09 | MR-2 | INI-08 | Korrekt henføring, også når aftaler indgås | Q2–Q4-28 |
 | INI-10 | Mandatdatahub og mandatregnskab | 2 Etablering | Omlægge dataplatformens ansvar, levere reproducerbare opgørelser og mandatregnskab; koordineres med igangværende arbejde | GAP-06, GAP-07, GAP-09 | MR-4 | INI-01, INI-04 | Efterprøvelige tal og økonomisk overblik pr. mandat | H2-27–2028 |
 | INI-11 | Kontrol- og revisionsfunktion | 2–3 | Systemunderstøtte kontrolplaner, resultater, afvigelser og revisionsspor, inklusive uafhængig kontrol | GAP-08 | MR-5 | INI-07, INI-08 | Samlet revisionsspor | Q2-28–Q1-29 |
 | INI-12 | Rammemotor | 3 Udbygning | Indføre validering, reservation, disponering og frigivelse i det omfang, INI-03 har besluttet; separate rammer først | GAP-05 | MR-3 | INI-03, INI-08, INI-09 | Ingen dispositioner ud over rammen | Q1–Q3-29 |
@@ -66,7 +66,7 @@ flowchart LR
 | Gap | Initiativer |
 |---|---|
 | GAP-01 | INI-08 |
-| GAP-02 | INI-08, INI-14 |
+| GAP-02 | INI-09, INI-14 |
 | GAP-03 | INI-09 |
 | GAP-04 | INI-09 |
 | GAP-05 | INI-03, INI-12, INI-14 |

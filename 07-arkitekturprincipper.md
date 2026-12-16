@@ -73,7 +73,7 @@ flowchart LR
 
 **Begrundelse:** Forudsætning for konsistente tal og for at vide, hvilken oplysning der er gældende.
 
-**Konsekvenser:** Kildesystemer leverer aftale- og finansielle fakta. Mandatkataloget leverer mandatdefinitioner og regler. Mandatmotoren leverer vurderinger, og Tilknytningskataloget leverer tilknytninger. Rammemotoren leverer dispositioner og rammestatus. Andre funktioner bruger disse oplysninger uden at lave kopier, der lever deres eget liv.
+**Konsekvenser:** Kildesystemer leverer aftale- og finansielle fakta. Mandatkataloget leverer mandatdefinitioner. Regelkomponenten (Mandatmotoren) leverer mandatregler og vurderinger, og Tilknytningskataloget leverer tilknytninger. Rammemotoren leverer dispositioner og rammestatus. Andre funktioner bruger disse oplysninger uden at lave kopier, der lever deres eget liv.
 
 ### PRI-04 Regler hører ikke hjemme i rapporteringen
 

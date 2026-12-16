@@ -29,7 +29,7 @@ I 2029 har EIFO **et egentligt mandatdomæne med eget ejerskab af regler, beslut
 
 ## Capabilities i målbilledet
 
-Ønsket modenhed og begrundelse står i [03](03-capabilities.md). Hver capability understøttes af én primær logisk komponent. MR-2 understøttes af to, fordi vurdering og registrering af tilknytninger er adskilt:
+Ønsket modenhed og begrundelse står i [03](03-capabilities.md). Hver capability understøttes af én primær logisk komponent. MR-2 understøttes af to, fordi vurdering og registrering af tilknytninger er adskilt. Regelforvaltningen i MR-1.3 og MR-2.1 understøttes af regelkomponenten (SYS-21), selvom MR-1 i øvrigt understøttes af Mandatkataloget:
 
 | Capability | Ønsket modenhed 2029 | Primær komponent | Ansvarlig forretningsrolle |
 |---|---|---|---|
@@ -45,7 +45,7 @@ I 2029 har EIFO **et egentligt mandatdomæne med eget ejerskab af regler, beslut
 ## Informationsmæssigt målbillede
 
 - Hvert informationsobjekt i [04](04-informationsobjekter.md) har én informationsejer og én autoritativ kilde.
-- Mandatdefinitioner, regler, bevillinger og rammer forvaltes ét sted (SYS-20) og bruges af alle andre.
+- Mandatdefinitioner, bevillinger og rammer forvaltes ét sted (SYS-20), og mandatreglerne forvaltes i regelkomponenten (SYS-21). Begge bruges af alle andre.
 - Vurderinger (SYS-21), tilknytninger (SYS-26) og dispositioner (SYS-22) er selvstændige, historiserede beslutninger. Tilknytningerne har én autoritativ kilde, uanset om de er besluttet automatisk eller manuelt.
 - Aftaler, produkter og finansposter er referenceobjekter. De forvaltes i forretnings- og økonomisystemerne, og domænet bruger dem uden at gøre dem til sine egne.
 - Mandatkataloget (SYS-20) og Tilknytningskataloget (SYS-26) har hver sin database. Dataverse bruges ikke.
@@ -57,14 +57,14 @@ I 2029 har EIFO **et egentligt mandatdomæne med eget ejerskab af regler, beslut
 
 | ID | Komponent | Forretningsrolle | Primær capability | Autoritativ for | Arkitekturplan |
 |---|---|---|---|---|---|
-| SYS-20 | Mandatkatalog | Forvalter mandater, bevillinger, vilkår, regler, rammer og tabsordninger med versioner, godkendelse og ikrafttrædelse | MR-1 | INF-01 til INF-07, INF-18 | Operational Systems |
-| SYS-21 | Mandatmotor | Anvender mandatreglerne: identificerer relevante mandater og tabsordninger, vurderer berettigelse, foreslår eller træffer automatiske beslutninger og håndterer undtagelser og uafklarede tilfælde. Registrerer ikke selv tilknytningen | MR-2 | INF-09 | Business Execution |
+| SYS-20 | Mandatkatalog | Forvalter mandater, bevillinger, vilkår, rammer og tabsordninger med versioner, godkendelse og ikrafttrædelse. | MR-1 | INF-01 til INF-03, INF-05 til INF-07, INF-18 | Operational Systems |
+| SYS-21 | Mandatmotor | Regelkomponenten. Forvalter og versionerer mandatreglerne og er autoritativ kilde for dem. Anvender reglerne: identificerer relevante mandater og tabsordninger, vurderer berettigelse, foreslår eller træffer automatiske beslutninger og håndterer undtagelser og uafklarede tilfælde. Registrerer ikke selv tilknytningen | MR-2 (og MR-1.3, MR-2.1) | INF-04, INF-09 | Business Execution |
 | SYS-26 | Tilknytningskatalog | Registrerer og forvalter tilknytninger mellem aftaler og mandater og mellem aftaler og tabsordninger: fordeling, status, beslutningsgrundlag og historik. Den autoritative kilde, som rammestyring, opgørelser og kontrol bruger | MR-2 | INF-10, INF-19 | Operational Systems |
 | SYS-22 | Rammemotor | Validerer kapacitet, reserverer, disponerer, justerer og frigiver; viser disponibel ramme for separate og fælles rammer | MR-3 | INF-11 (betinget) og rammestatus | Business Execution |
 | SYS-23 | Mandatdatahub | Samler aftaler, mandater, tilknytninger, dispositioner og finansielle poster til et fælles grundlag for opgørelser, mandatregnskab og tabsdækningsopgørelser | MR-4 | INF-12, INF-13, INF-20 | Data Management |
 | SYS-24 | Kontrol- og revisionsfunktion | Kontrolplaner, gennemførelse, resultater, afvigelser, opfølgning og revisionsspor | MR-5 | INF-14 | Business Execution |
 | SYS-25 | Rapportering og opfølgning | Rapporteringskrav, rapportproduktion og versionering, godkendelse, distribution, interessentdialog og opfølgningssager | MR-6 (og MR-4.7) | INF-15, INF-16, INF-17 | Business Execution; rapportproduktionen i Insights & Analytics |
-**Hvorfor to komponenter til tilknytning:** Mandatmotoren indeholder regler og vurderinger, som ændres, når mandaterne ændres. Tilknytningskataloget indeholder resultatet: hvilke aftaler der hører under hvilke mandater og tabsordninger. Ved at holde dem adskilt kan reglerne skiftes ud, fx til en standard regelkomponent som foreslået i KIL-07, uden at tilknytningerne og deres historik påvirkes. Tilknytninger, der besluttes manuelt eller rettes efter en kontrol, registreres samme sted som de automatiske (PRI-07).
+**Hvorfor to komponenter til tilknytning:** Mandatmotoren er regelkomponenten og indeholder regler og vurderinger, som ændres, når mandaterne ændres. Tilknytningskataloget indeholder resultatet: hvilke aftaler der hører under hvilke mandater og tabsordninger. Ved at holde dem adskilt kan reglerne skiftes ud, fx til en standard regelkomponent som foreslået i KIL-07, uden at tilknytningerne og deres historik påvirkes. Tilknytninger, der besluttes manuelt eller rettes efter en kontrol, registreres samme sted som de automatiske (PRI-07).
 
 Følgende eksisterende roller fortsætter i målbilledet:
 
@@ -93,7 +93,7 @@ flowchart TB
         end
         subgraph BEX["Business Execution"]
             direction TB
-            S21["SYS-21 Mandatmotor"]
+            S21["SYS-21 Mandatmotor<br/><i>regelkomponent</i>"]
             S22["SYS-22 Rammemotor"]
             S24["SYS-24 Kontrol- og revisionsfunktion"]
             S25["SYS-25 Rapportering og opfølgning"]
@@ -166,7 +166,7 @@ flowchart TB
 
 **Placering i planerne**
 
-- **Business Execution:** Mandatmotor og Rammemotor evaluerer regler og træffer beslutninger. Kontrol- og revisionsfunktionen og Rapportering og opfølgning koordinerer forretningsforløb med godkendelse, afvigelser og opfølgningssager. Det følger PRI-02 og PRI-04: regler og beslutninger ligger i domænet, ikke i data eller rapportering.
+- **Business Execution:** Mandatmotoren er regelkomponenten: den forvalter mandatreglerne og evaluerer dem. Sammen med Rammemotoren træffer den beslutninger. Kontrol- og revisionsfunktionen og Rapportering og opfølgning koordinerer forretningsforløb med godkendelse, afvigelser og opfølgningssager. Det følger PRI-02 og PRI-04: regler og beslutninger ligger i domænet, ikke i data eller rapportering.
 - **Operational Systems:** Mandatkatalog og Tilknytningskatalog registrerer forretningsmæssige forhold og er autoritative kilder (PRI-03), ligesom aftale- og finansielle kilder.
 - **Insights & Analytics:** Rapporteringsmodellerne beregner tal og figurer. De bruger beslutningerne, men skaber dem ikke.
 - **Data Management:** Mandatdatahub realiseres i data fabric og ejer ikke regler eller beslutninger (PRI-06).
@@ -177,7 +177,7 @@ flowchart TB
 
 | Fra | Til | Hvad | Planer |
 |---|---|---|---|
-| SYS-20 Mandatkatalog | SYS-21 Mandatmotor og SYS-22 Rammemotor | Definitioner, regler og rammer | Operational Systems → Business Execution |
+| SYS-20 Mandatkatalog | SYS-21 Mandatmotor og SYS-22 Rammemotor | Godkendte mandatversioner og rammer | Operational Systems → Business Execution |
 | Aftalekilder | SYS-21 Mandatmotor | Aftaler til vurdering | Operational Systems → Business Execution, via Integration |
 | SYS-21 Mandatmotor | SYS-26 Tilknytningskatalog | Besluttede tilknytninger | Business Execution → Operational Systems |
 | SYS-26 Tilknytningskatalog | SYS-22 Rammemotor | Tilknytninger | Operational Systems → Business Execution |
@@ -210,7 +210,7 @@ flowchart LR
 
 | Udfordring | Løsning i målbilledet | Komponent og princip |
 |---|---|---|
-| UDF-01 Regler i mapping og rapportering | Regler forvaltes i Mandatkataloget og anvendes af Mandatmotoren; resultatet registreres i Tilknytningskataloget | SYS-20, SYS-21, SYS-26; PRI-02, PRI-04 |
+| UDF-01 Regler i mapping og rapportering | Regler forvaltes og anvendes i regelkomponenten (Mandatmotoren); resultatet registreres i Tilknytningskataloget | SYS-21, SYS-26; PRI-02, PRI-04 |
 | UDF-02 Livscyklus ikke understøttet | Versioner, konsekvensanalyse, godkendelse og planlagt ikrafttrædelse | SYS-20; PRI-05 |
 | UDF-03 Berettigelse og tilknytning ikke adskilt | Adskilt vurdering, beslutning og registrering; uafklarede tilknytninger følges op; eksplicit fordeling | SYS-21, SYS-26; PRI-07, PRI-09 |
 | UDF-04 Ingen operationel rammestyring | Validering, reservation, disponering og frigivelse efter behov | SYS-22; PRI-06, PRI-09 |

@@ -34,7 +34,7 @@ RIS-01 til RIS-10 er risici i den nuværende situation, som kildedokumenterne pe
 
 | ID | Risiko | Grundlag | Berørte capabilities | Sandsynlighed | Konsekvens | Håndtering |
 |---|---|---|---|---|---|---|
-| RIS-01 | Uensartet anvendelse af mandatregler | KIL-06: uklar repræsentation af kriterier for placering; KIL-11 | MR-1, MR-2, MR-3 | Høj | Høj | Fælles autoritativt regelgrundlag (INI-08) |
+| RIS-01 | Uensartet anvendelse af mandatregler | KIL-06: uklar repræsentation af kriterier for placering; KIL-11 | MR-1, MR-2, MR-3 | Høj | Høj | Fælles autoritativt regelgrundlag i regelkomponenten (INI-09) |
 | RIS-02 | Manglende historisk efterprøvbarhed | KIL-06: egenudviklet sporbarhed og risiko for manglende sporbarhed | MR-1 til MR-6 | Høj | Høj | Versionering, gyldighedstid og registreringstid (PRI-05) |
 | RIS-03 | Fejlagtig eller ufuldstændig mandattilknytning | KIL-06: sen aftalekobling; KIL-10: aftaler indgået uden den relevante tabsordning | MR-2, MR-4 | Mellem | Høj | Dokumenteret vurderings- og beslutningsgrundlag (INI-09) |
 | RIS-04 | Utilstrækkelig operationel rammekontrol | KIL-03: risiko for, at rammer opbruges inden årets udgang | MR-2, MR-3 | Mellem | Høj | Behovsanalyse og rammevalidering i passende omfang (INI-03, INI-12) |

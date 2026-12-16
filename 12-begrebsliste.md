@@ -93,6 +93,7 @@ Dette dokument definerer de domæne- og arkitekturbegreber, der bruges i pakken.
 | **Princip** | En retningslinje, der styrer arkitekturbeslutninger. |
 | **Referencearkitektur** | EIFOs fælles ramme med ti arkitekturplaner i tre grupper: primære, tværgående og enablement- og livscyklusplaner (KIL-13). Bruges til systemlandskaberne i 06 og 08. |
 | **Referenceobjekt** | Et informationsobjekt, som ejes uden for domænet, men som domænet skal kunne bruge, fx Aftale, Produkt og Finanspost. |
+| **Regelkomponent** | Den logiske komponent, der forvalter, versionerer og anvender mandatreglerne. I målbilledet er det Mandatmotoren (SYS-21). |
 
 ## Logiske komponenter i målbilledet
 
@@ -102,8 +103,8 @@ Komponenterne er beskrevet nærmere i [08](08-maalbillede.md).
 |---|---|
 | **Kontrol- og revisionsfunktion** | Kontrolplaner, gennemførelse, resultater, afvigelser og revisionsspor (SYS-24). |
 | **Mandatdatahub** | Samler data fra katalogerne og kildesystemerne i data fabric til opgørelser, mandatregnskab og tabsdækning (SYS-23). Ejer ikke regler eller beslutninger. |
-| **Mandatkatalog** | Forvalter mandater, bevillinger, regler, rammer og tabsordninger med versioner, godkendelse og ikrafttrædelse (SYS-20). Har sin egen database. |
-| **Mandatmotor** | Anvender mandatreglerne: finder relevante mandater og tabsordninger, vurderer berettigelse og træffer eller foreslår beslutninger (SYS-21). Registrerer ikke selv tilknytningen. |
+| **Mandatkatalog** | Forvalter mandater, bevillinger, rammer og tabsordninger med versioner, godkendelse og ikrafttrædelse (SYS-20). Har sin egen database. |
+| **Mandatmotor** | Regelkomponenten, der forvalter mandatreglerne og er autoritativ kilde for dem (INF-04). Anvender reglerne: finder relevante mandater og tabsordninger, vurderer berettigelse og træffer eller foreslår beslutninger (SYS-21). Registrerer ikke selv tilknytningen. |
 | **Rammemotor** | Validerer, reserverer, disponerer og frigiver kapacitet på rammer i det omfang, behovet er bekræftet (SYS-22). |
 | **Rapportering og opfølgning** | Rapporteringskrav, rapportversioner, godkendelse, distribution og opfølgningssager (SYS-25). |
 | **Tilknytningskatalog** | Registrerer og forvalter tilknytninger mellem aftaler og mandater eller tabsordninger (SYS-26). Har sin egen database og er adskilt fra Mandatmotoren. |
